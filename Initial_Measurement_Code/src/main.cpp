@@ -3,7 +3,6 @@
 #include <SPI.h>
 #include <Complex.h>
 #include <BMS.h>
-#include <TemperatureEstimation.h>
 #include <DualLockInAmplifier.h>
 
 // Pin definitions for SPI communication and data
