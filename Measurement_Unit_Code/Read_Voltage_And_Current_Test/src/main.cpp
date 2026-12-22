@@ -99,7 +99,7 @@ void Measurement(){
 
 
 void DataPrint(){
-  Serial.println("Cell, Sample, Voltage, Current");
+  Serial.println("Battery, Sample, Voltage, Current");
   for(uint32_t batt_i = 0; batt_i < BattConnected; batt_i++){
     for(uint32_t sample_i = 0; sample_i < NumberOfSamples; sample_i++){
       Serial.print(batt_i+1);

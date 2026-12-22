@@ -5,7 +5,7 @@
 
 
 // Pin definitions for SPI communication and data
-const uint8_t CellsConnected = 1; // Number of batteries connected
+const uint8_t BattConnected = 1; // Number of batteries connected
 const uint16_t NumberOfFrequencies = 7; // Number of frequencies that are tested
 const float KK_Threshold = 0.01; //Threshold for Kramers−Kronig relations
 
@@ -14,8 +14,8 @@ const float KK_Threshold = 0.01; //Threshold for Kramers−Kronig relations
 uint32_t freq[NumberOfFrequencies] = {1000, 3162, 10000, 31623, 100000, 316228, 1000000};
 float timeDifference[NumberOfFrequencies] = {-0.000160716920878, -2.3471230864e-05, -2.5119555313e-06, -2.53080397898e-07, -2.53273046095e-08, -2.53289901987e-09, -2.53291575515e-10};
 float Current[NumberOfFrequencies] = {0.000532018020749, 0.000893231946975, 0.000987570383586, 0.000998735311441, 0.000999872921966, 0.000999987125397, 0.000999998650514};
-float Voltage[NumberOfFrequencies][CellsConnected] = {1, 1, 1, 1, 1, 1, 1};
-std::complex<float> impedance[NumberOfFrequencies][CellsConnected];
+float Voltage[NumberOfFrequencies][BattConnected] = {1, 1, 1, 1, 1, 1, 1};
+std::complex<float> impedance[NumberOfFrequencies][BattConnected];
 
 //Function declarations
 void WaitForInput();
@@ -59,7 +59,7 @@ boolean Impedance(){
   for (uint8_t freq_i = 0; freq_i < NumberOfFrequencies; freq_i++){
     const float current = Current[freq_i];
 
-    for (uint8_t batt_i = 0; batt_i < CellsConnected; batt_i++){
+    for (uint8_t batt_i = 0; batt_i < BattConnected; batt_i++){
       const float voltage = Voltage[freq_i][batt_i];
 
       if (!std::isfinite(voltage) || !std::isfinite(timeDifference[freq_i]) || !std::isfinite(freq[freq_i])){
@@ -86,10 +86,10 @@ boolean Impedance(){
 
 
 bool ValidateMeasurement(){
-  //Loop through all cells
-  for(uint8_t batt_i = 0; batt_i < CellsConnected; batt_i++){
+  //Loop through all batteries
+  for(uint8_t batt_i = 0; batt_i < BattConnected; batt_i++){
     //R∞ is assumed to be the highest measured impedance
-    //At high frequencies the impedance approach the ohmic resistance of the cell
+    //At high frequencies the impedance approach the ohmic resistance of the battery
     float Rinf = real(impedance[NumberOfFrequencies - 1][batt_i]);
     //Accumulate error across all frequencies
     float totalError = 0;
@@ -206,14 +206,14 @@ bool ValidateMeasurement(){
     }
   }
 
-  // All cells passed validation
+  // All batteries passed validation
   Serial.println("All batteries passed");
   return true;
 }
 
 void DataPrint(){
-  Serial.println("Cell, Frequeny, Phase, Voltage, Current, Zreal, Zimag");
-  for(uint8_t batt_i = 0; batt_i < CellsConnected; batt_i++){
+  Serial.println("Battery, Frequeny, Phase, Voltage, Current, Zreal, Zimag");
+  for(uint8_t batt_i = 0; batt_i < BattConnected; batt_i++){
     for(uint8_t freq_i = 0; freq_i < NumberOfFrequencies; freq_i++){
       Serial.print(batt_i);
       Serial.print(", ");

@@ -36,7 +36,6 @@ std::complex<float> FilteredVoltage[NumberOfFrequencies][BattConnected];
 uint32_t SampleTime[SamplesPerFrequency];
 float freq[NumberOfFrequencies];
 boolean FirstWaitFlag = true;
-boolean secondWaitFlag = false;
 
 std::complex<float> impedance[NumberOfFrequencies][BattConnected];
 
@@ -181,11 +180,11 @@ void Impedance(uint8_t freq_i){
 }
 
 boolean ValidateMeasurement(){
-  //Loop through all cells
+  //Loop through all batteries
   boolean allBatteriesPassed = true;
   for(uint8_t batt_i = 0; batt_i < BattConnected; batt_i++){
     //R∞ is assumed to be the highest measured impedance
-    //At high frequencies the impedance approach the ohmic resistance of the cell
+    //At high frequencies the impedance approach the ohmic resistance of the battery
     float Rinf = real(impedance[NumberOfFrequencies - 1][batt_i]);
     //Accumulate error across all frequencies
     float totalError = 0;
@@ -294,7 +293,7 @@ boolean ValidateMeasurement(){
     Serial.println("One or more batteries failed");
     return false;
   } else{
-    // All cells passed validation
+    // All batteries passed validation
     Serial.println("All batteries passed");
     return true;
   }
@@ -317,8 +316,8 @@ void TempSensors(){
 }
 
 void DataPrint(){
-  Serial.println("Cell, Frequency, Phase, Fitered Voltage, Filtered Current");
-  for(uint8_t batt_i = 0; batt_i < BattConnected; batt_i++){
+  Serial.println("Battery, Frequency, Phase, Fitered Voltage, Filtered Current");
+  for(uint8_t batt_i = 0; batt_i < BattConnected; batt_i++){f
     for(uint8_t freq_i = 32; freq_i < NumberOfFrequencies; freq_i++){
       float VoltageAmplitude = 2.0f * std::abs(FilteredVoltage[freq_i][batt_i]);
       float CurrentAmplitude = 2.0f * std::abs(FilteredCurrent[freq_i]);

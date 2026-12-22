@@ -35,7 +35,6 @@ std::complex<float> FilteredVoltage[NumberOfFrequencies][BattConnected];
 uint32_t SampleTime[SamplesPerFrequency];
 float freq[NumberOfFrequencies];
 boolean FirstWaitFlag = true;
-boolean secondWaitFlag = false;
 
 std::complex<float> impedance[NumberOfFrequencies][BattConnected];
 
@@ -66,7 +65,6 @@ void setup() {
   SPI_Setup(SPI_SCK_PIN, SPI_MISO_PIN, SPI_MOSI_PIN);
   WaitForInput();
   FirstWaitFlag = false;
-  secondWaitFlag = true;
   BMS_Setup(L9963F_CS, L9963F_SPIEN, L9963F_ID, RSENSE, BattConnected);
   
 }
@@ -80,7 +78,6 @@ void loop(){
 
     while(!measurementSuccesFlag){
       WaitForInput();
-      secondWaitFlag = false;
       delay(100);
       measurementSuccesFlag = Measurement(freq_i);
 
@@ -110,10 +107,6 @@ void WaitForInput(){
     if(!FirstWaitFlag){
       BMS_KeepAlive();
 
-    }else if(secondWaitFlag){
-      //Prints the temperature every 10s
-      TempSensors();
-      delay(60000);
     }
   }
   while(Serial.available()){
@@ -185,11 +178,11 @@ void Impedance(uint8_t freq_i){
 }
 
 boolean ValidateMeasurement(){
-  //Loop through all cells
+  //Loop through all batteries
   boolean allBatteriesPassed = true;
   for(uint8_t batt_i = 0; batt_i < BattConnected; batt_i++){
     //R∞ is assumed to be the highest measured impedance
-    //At high frequencies the impedance approach the ohmic resistance of the cell
+    //At high frequencies the impedance approach the ohmic resistance of the battery
     float Rinf = real(impedance[NumberOfFrequencies - 1][batt_i]);
     //Accumulate error across all frequencies
     float totalError = 0;
@@ -298,7 +291,7 @@ boolean ValidateMeasurement(){
     Serial.println("One or more batteries failed");
     return false;
   } else{
-    // All cells passed validation
+    // All batteries passed validation
     Serial.println("All batteries passed");
     return true;
   }
@@ -354,7 +347,7 @@ void TempSensors(){
 }
 
 void DataPrint(){
-  Serial.println("Cell, Frequency, Phase, Fitered Voltage, Filtered Current");
+  Serial.println("Battery, Frequency, Phase, Fitered Voltage, Filtered Current");
   for(uint8_t batt_i = 0; batt_i < BattConnected; batt_i++){
     for(uint8_t freq_i = 0; freq_i < NumberOfFrequencies; freq_i++){
       float VoltageAmplitude = 2.0f * std::abs(FilteredVoltage[freq_i][batt_i]);
