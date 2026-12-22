@@ -3,9 +3,9 @@ This repository holds the code written for my diploma bachelor project. It inclu
 
 ## Contents
 
-1. Validation of measurement unit
-   - Validation of setup
-   - Measurements on resistor ladder and battery pack
+1. Measurement_Unit_Code
+   - Validation_Of_Setup
+   - Read_Voltage_And_Current_Test
 2. Validation of digital filtering
 3. Validation of measurement code
 4. Initial measurement code
