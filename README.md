@@ -10,4 +10,4 @@ This repository holds the code written for my diploma bachelor project. It inclu
 3. Validaiton_Of_Measurement_Code
 4. Initial_Measurement_Code
 5. Estimation_Of_Temperature_Code
-6. V1
+6. Final_Prototype_Code
