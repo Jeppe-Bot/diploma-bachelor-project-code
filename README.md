@@ -3,11 +3,11 @@ This repository holds the code written for my diploma bachelor project. It inclu
 
 ## Contents
 
-1. Validation of measurement unit
-   - Validation of setup
-   - Measurements on resistor ladder and battery pack
-2. Validation of digital filtering
-3. Validation of measurement code
-4. Initial measurement code
-5. Lookup table code
-6. Final V1 prototype code
+1. Measurement_Unit_Code
+   - Validation_Of_Setup
+   - Read_Voltage_And_Current_Test
+2. Measurements_With_Digital_Filtering
+3. Validaiton_Of_Measurement_Code
+4. Initial_Measurement_Code
+5. Estimation_Of_Temperature_Code
+6. V1
