@@ -3,8 +3,8 @@
 
 #include <Arduino.h>
 
-constexpr uint8_t BatteryCount = 1;
-constexpr uint8_t StoredTemperatures = 3;
+constexpr uint8_t BatteryCount = 7;
+constexpr uint8_t StoredTemperatures = 6;
 constexpr uint8_t COEFFICIENT_COUNT = 5;
 
 //Makes the table available to other files.
